@@ -13,4 +13,62 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+// —— 整版测样与换版模型 ——
+
+export type Lab = { l: number; a: number; b: number }
+export type SampleRole = '底纸' | '墨样'
+export type SampleSource = 'instrument' | 'manual'
+
+/** 一整版里的一条仪器测样（底纸或墨样），按墨号唯一。 */
+export type PlateSample = {
+  code: string
+  role: SampleRole
+  name: string
+  group: string
+  lab: Lab
+  source?: SampleSource
+}
+
+/** 已确认换版的整版读数。 */
+export type Plate = {
+  id: string
+  stock: string
+  sequence: number
+  measuredAt: string
+  importedAt: string
+  confirmedAt: string
+  samples: PlateSample[]
+}
+
+/** 导入后等待录入员在样本册预览确认的草稿版。 */
+export type PlateDraft = {
+  id: string
+  stock: string
+  sequence: number
+  measuredAt: string
+  importedAt: string
+  samples: PlateSample[]
+}
+
+/** 手工复测读数；同墨号始终以手工读数为准。 */
+export type ManualReading = {
+  id: string
+  stock: string
+  code: string
+  name: string
+  lab: Lab
+  at: string
+  note: string
+}
+
+export type State = {
+  version: 2
+  plates: Plate[]
+  drafts: PlateDraft[]
+  manuals: ManualReading[]
+  items: Item[]
+  runs: Snapshot[]
+  handoffs: Handoff[]
+  role: Role
+}

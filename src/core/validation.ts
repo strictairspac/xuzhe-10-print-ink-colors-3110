@@ -1,4 +1,4 @@
-import type { Field, InputValue, Item, Parameters } from './types'
+import type { Field, InputValue, Parameters } from './types'
 
 export function validateFields(fields: Field[], values: Parameters) {
   for (const field of fields) {
@@ -14,14 +14,6 @@ export function validateFields(fields: Field[], values: Parameters) {
     }
   }
   return ''
-}
-
-export function emptyRecord(fields: Field[]): Item {
-  const values: Record<string, InputValue> = {}
-  for (const field of fields) {
-    values[field.key] = field.type === 'select' ? (field.options?.[0] ?? '') : ''
-  }
-  return { id: '', name: '', group: '', values, note: '' }
 }
 
 export function fieldValue(raw: string, field: Field): InputValue {

@@ -58,6 +58,27 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
 .run-choice { text-align: left; display: grid; gap: 3px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); color: var(--fg); }
 .run-choice[aria-pressed=true] { border-left: 4px solid var(--accent); padding-left: 9px; background: var(--panel-strong); }
 .signed-note { padding: 13px 16px; background: var(--panel-strong); margin: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mono { font-family: var(--code); font-size: 13px; }
+.stock-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.stock-tab { display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-weight: 600; }
+.stock-tab[data-active=true] { border-color: var(--accent); color: var(--fg); background: var(--panel-strong); }
+.draft-banner { margin-bottom: 18px; border-left: 4px solid var(--warn); }
+.diff-chips { display: flex; gap: 9px; flex-wrap: wrap; margin: 12px 0; }
+.diff-list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; max-height: 150px; overflow: auto; }
+.diff-list li { font-size: 13px; padding: 7px 10px; background: var(--bg); border: 1px solid var(--line); }
+.diff-list small { color: var(--muted); }
+.row-dropped td, .row-dropped th { opacity: .72; background: color-mix(in oklch, var(--warn) 8%, var(--panel)); }
+.wide-sheet { width: min(100%, 860px); }
+.inner-panel { margin: 16px 0; padding: 16px; background: var(--bg); }
+.manual-block { margin-top: 18px; }
+.manual-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.manual-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 11px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; }
+.manual-row small { color: var(--muted); }
+.demo-title { margin: 16px 0 8px; font-size: 15px; }
+.demo-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
+.import-warn, .import-ok { margin-top: 14px; font-size: 13px; }
+.import-warn ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.import-ok { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; color: var(--good); }
 @media (max-width: 980px) {
   .masthead { gap: 16px; padding-inline: 23px; }
   .masthead nav { gap: 14px; justify-content: start; }
